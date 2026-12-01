@@ -9,7 +9,7 @@ from pydantic_ai.messages import FunctionToolCallEvent
 from doc_agent import DocumentationAgentConfig, create_agent
 from models import RAGResponse
 from tools import create_documentation_tools_cached
-from evals.utils import GITHUB_BASE
+GITHUB_BASE = "https://github.com/evidentlyai/docs/blob/main/"
 import dotenv
 import logfire
 
