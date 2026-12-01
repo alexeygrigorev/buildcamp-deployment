@@ -394,12 +394,12 @@ for idx, msg in enumerate(st.session_state.messages):
                     st.markdown(render_metadata(msg["meta"]), unsafe_allow_html=True)
 
             with feedback_col:
-                f1, f2 = st.columns(2)
-                if f1.button("👍", key=f"upvote_{idx}"):
+                fb = st.container(horizontal=True, gap="small", horizontal_alignment="right")
+                if fb.button("👍", key=f"upvote_{idx}"):
                     with logfire.attach_context(st.session_state.logfire_context):
                         logfire.info("user_feedback", feedback=1)
                     st.toast("Thanks for the feedback!", icon="👍")
-                if f2.button("👎", key=f"downvote_{idx}"):
+                if fb.button("👎", key=f"downvote_{idx}"):
                     with logfire.attach_context(st.session_state.logfire_context):
                         logfire.info("user_feedback", feedback=-1)
                     st.toast("Thanks for the feedback!", icon="👎")
@@ -468,13 +468,13 @@ if prompt:
             with meta_col:
                 st.markdown(render_metadata(metadata), unsafe_allow_html=True)
             with feedback_col:
-                f1, f2 = st.columns(2)
+                fb = st.container(horizontal=True, gap="small", horizontal_alignment="right")
                 cur_idx = len(st.session_state.messages)
-                if f1.button("👍", key="upvote_live"):
+                if fb.button("👍", key="upvote_live"):
                     with logfire.attach_context(st.session_state.logfire_context):
                         logfire.info("user_feedback", feedback=1)
                     st.toast("Thanks for the feedback!", icon="👍")
-                if f2.button("👎", key="downvote_live"):
+                if fb.button("👎", key="downvote_live"):
                     with logfire.attach_context(st.session_state.logfire_context):
                         logfire.info("user_feedback", feedback=-1)
                     st.toast("Thanks for the feedback!", icon="👎")
